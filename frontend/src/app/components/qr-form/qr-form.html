@@ -1,0 +1,49 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="qr-form-container">
+
+  <h2 class="form-title">🎯 Générateur de QR Code</h2>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Texte ou URL à encoder *</mat-label>
+    <textarea matInput formControlName="payload" rows="3" placeholder="https://mon-site.com"></textarea>
+    <mat-error *ngIf="form.get('payload')?.hasError('required') && form.get('payload')?.touched">
+      Ce champ est requis
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Tailles (séparées par des virgules)</mat-label>
+    <input matInput formControlName="sizes" placeholder="300,500,1024" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Préfixe fichier</mat-label>
+    <input matInput formControlName="prefix" placeholder="client-123" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Niveau de correction</mat-label>
+    <mat-select formControlName="ecl">
+      <mat-option value="L">L (faible)</mat-option>
+      <mat-option value="M">M (moyen)</mat-option>
+      <mat-option value="Q">Q (bon)</mat-option>
+      <mat-option value="H">H (élevé)</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid || loading">
+    <ng-container *ngIf="loading; else generateText">
+      <mat-spinner diameter="20"></mat-spinner>
+    </ng-container>
+    <ng-template #generateText>
+      Générer
+    </ng-template>
+  </button>
+</form>
+
+<!-- Prévisualisation des QR codes générés -->
+<div *ngIf="qrCodes.length > 0" class="qr-preview">
+  <h3>QR Codes générés :</h3>
+  <div class="qr-list">
+    <img *ngFor="let qr of qrCodes" [src]="qr" alt="QR Code" />
+  </div>
+</div>
